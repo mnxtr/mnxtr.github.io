@@ -23,14 +23,14 @@ const CONFIG = {
   maxParticles: 800,
   mobileMaxParticles: 300,
 
-  // Colors — Obsidian Field Manual palette
+  // Colors — Graphite & Champagne palette
   colors: {
-    primary: 0x6ff7d9,
-    primaryLight: 0xa6ffe9,
-    accent: 0xff9f55,
-    accentLight: 0xffc18e,
-    secondary: 0x4695c7,
-    darkBg: 0x0b0f12,
+    primary: 0xd8bd8a,
+    primaryLight: 0xead8b7,
+    accent: 0xbca98b,
+    accentLight: 0xe0d4c0,
+    secondary: 0xaaa398,
+    darkBg: 0x101113,
   },
 
   // Animation settings
@@ -255,7 +255,7 @@ class HeroScene {
         uniform float time;
         void main() {
           float alpha = 0.04 + 0.02 * sin(time * 0.8);
-          gl_FragColor = vec4(0.0, 0.96, 0.83, alpha);
+          gl_FragColor = vec4(0.85, 0.74, 0.54, alpha);
         }
       `,
       transparent: true,
@@ -280,9 +280,9 @@ class HeroScene {
     ];
 
     const shapeColors = [
-      [0.44, 0.97, 0.85], // signal mint
-      [1.0, 0.62, 0.33], // safety orange
-      [0.28, 0.58, 0.78], // cool sky
+      [0.85, 0.74, 0.54], // champagne
+      [0.88, 0.83, 0.75], // warm ivory
+      [0.67, 0.64, 0.6], // stone
     ];
     const shapeCount = CONFIG.isMobile ? 3 : 6;
 

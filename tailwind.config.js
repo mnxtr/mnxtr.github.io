@@ -1,3 +1,10 @@
+// Shared palette variables contain full colors, so mix in transparency for
+// Tailwind's slash modifiers and separate bg/text-opacity utilities.
+const paletteColor = (name) => ({ opacityValue }) =>
+  opacityValue === undefined || opacityValue === '1'
+    ? `var(--${name})`
+    : `color-mix(in srgb, var(--${name}) calc(${opacityValue} * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -10,15 +17,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#00F5D4',
-        secondary: '#7C3AED',
-        accent: '#00D9FF',
-        darkBg: '#080B14',
-        darkSurface: '#0F1419',
-        darkText: '#E0E7FF',
-        darkMuted: '#64748B',
-        lightBg: '#F8FAFC',
-        lightText: '#1E293B',
+        primary: paletteColor('primary'),
+        'primary-light': paletteColor('primary-light'),
+        'primary-dark': paletteColor('primary-dark'),
+        secondary: paletteColor('secondary'),
+        'secondary-light': paletteColor('secondary-light'),
+        accent: paletteColor('accent'),
+        'accent-light': paletteColor('accent-light'),
+        darkBg: paletteColor('dark-bg'),
+        darkSurface: paletteColor('dark-surface'),
+        darkText: paletteColor('dark-text'),
+        darkMuted: paletteColor('dark-text-muted'),
+        lightBg: '#F5F2EC',
+        lightText: '#28251F',
+        // Existing decorative utilities follow the palette without changing markup.
+        // Green/red feedback and security severity colors retain their meaning.
+        indigo: { 400: paletteColor('primary'), 500: paletteColor('primary-dark') },
+        violet: { 400: paletteColor('accent-light'), 500: paletteColor('accent') },
+        purple: { 400: paletteColor('accent-light'), 500: paletteColor('accent') },
+        blue: { 400: paletteColor('secondary-light'), 500: paletteColor('secondary') },
+        cyan: { 400: paletteColor('secondary-light'), 500: paletteColor('secondary') },
+        pink: { 400: paletteColor('primary-light'), 500: paletteColor('primary') },
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',

@@ -4,8 +4,8 @@
   "description": "Portfolio of Mohammad Mansib Newaz, a Bangladesh-based full-stack developer building React interfaces, FastAPI backends, PostgreSQL systems, and practical AI integrations for remote teams.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#030507",
-  "theme_color": "#030507",
+  "background_color": "#101113",
+  "theme_color": "#101113",
   "orientation": "portrait-primary",
   "icons": [
     {

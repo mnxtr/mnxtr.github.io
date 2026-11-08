@@ -1,0 +1,377 @@
+/*
+ * Graphite & Champagne
+ * Appearance-only layer, loaded after the existing layout and refinements.
+ * Keep typography metrics, spacing, grids, breakpoints, and content unchanged.
+ */
+:root {
+  color-scheme: dark;
+  --primary: #d8bd8a;
+  --primary-light: #ead8b7;
+  --primary-dark: #b49560;
+  --accent: #bca98b;
+  --accent-light: #e0d4c0;
+  --secondary: #aaa398;
+  --secondary-light: #d6d0c7;
+  --dark-bg: #101113;
+  --dark-surface: #1a1c20;
+  --dark-elevated: #24262a;
+  --dark-text: #f4f1eb;
+  --dark-text-muted: #bcb8b0;
+  --dark-text-subtle: #96928a;
+  --glass-bg: rgba(26, 28, 32, 0.94);
+  --glass-border: rgba(224, 212, 192, 0.14);
+  --glass-border-hover: rgba(216, 189, 138, 0.42);
+  --gradient-primary: linear-gradient(115deg, #ead8b7, #d8bd8a);
+  --gradient-subtle: linear-gradient(135deg, rgba(216, 189, 138, 0.07), rgba(188, 169, 139, 0.025));
+  --gradient-glow: linear-gradient(115deg, rgba(216, 189, 138, 0.12), rgba(188, 169, 139, 0.06));
+  --shadow-glow: 0 8px 32px rgba(216, 189, 138, 0.07);
+  --shadow-glow-accent: 0 8px 32px rgba(216, 189, 138, 0.1);
+  --theme-wash: rgba(216, 189, 138, 0.05);
+  --theme-chrome: rgba(16, 17, 19, 0.94);
+  --theme-rule: rgba(224, 212, 192, 0.12);
+  --theme-action: #191713;
+  --theme-selection: #4b4030;
+}
+
+body.light {
+  color-scheme: light;
+  --primary: #806132;
+  --primary-light: #72542b;
+  --primary-dark: #654820;
+  --accent: #816c50;
+  --accent-light: #705a3e;
+  --secondary: #70695e;
+  --secondary-light: #655e53;
+  --dark-bg: #f5f2ec;
+  --dark-surface: #fffdf9;
+  --dark-elevated: #e9e4da;
+  --dark-text: #28251f;
+  --dark-text-muted: #625d54;
+  --dark-text-subtle: #696256;
+  --glass-bg: rgba(255, 253, 249, 0.96);
+  --glass-border: rgba(88, 73, 49, 0.18);
+  --glass-border-hover: rgba(128, 97, 50, 0.44);
+  --gradient-subtle: linear-gradient(135deg, rgba(128, 97, 50, 0.065), rgba(128, 97, 50, 0.02));
+  --shadow-sm: 0 2px 8px rgba(47, 39, 27, 0.04);
+  --shadow-md: 0 8px 28px rgba(47, 39, 27, 0.06);
+  --shadow-lg: 0 16px 48px rgba(47, 39, 27, 0.09);
+  --shadow-glow: 0 8px 32px rgba(128, 97, 50, 0.06);
+  --shadow-glow-accent: 0 8px 32px rgba(128, 97, 50, 0.09);
+  --theme-wash: rgba(128, 97, 50, 0.045);
+  --theme-chrome: rgba(245, 242, 236, 0.94);
+  --theme-rule: rgba(88, 73, 49, 0.14);
+  --theme-selection: #e0cfb1;
+}
+
+body,
+body.landing-page,
+body:not(.light),
+body.light.landing-page,
+body.bg-gradient-to-br {
+  background: radial-gradient(ellipse at 82% 8%, var(--theme-wash), transparent 45rem), var(--dark-bg) !important;
+  color: var(--dark-text);
+}
+
+/* Replace the luminous grid with a barely visible, warm paper grain. */
+body::after {
+  opacity: 0.018;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+body.landing-page::before {
+  background: none;
+}
+
+#hero-canvas {
+  opacity: 0.09;
+}
+
+body .orb {
+  opacity: 0.035;
+}
+
+::selection {
+  background: var(--theme-selection);
+  color: var(--dark-text);
+}
+
+body > header,
+body .site-header,
+body > footer,
+body .site-footer {
+  background: var(--theme-chrome) !important;
+  border-color: var(--theme-rule) !important;
+  box-shadow: none;
+}
+
+body .brand-mark,
+body > header nav > a:first-child,
+body .brand-dot {
+  color: var(--primary) !important;
+  text-shadow: none;
+}
+
+body .site-header .desktop-nav,
+body .command-trigger,
+body .theme-button,
+body .hamburger,
+body .command-mobile-trigger,
+body .footer-social a {
+  background: var(--theme-wash);
+  border-color: var(--theme-rule);
+}
+
+body .site-header .nav-link:is(:hover, :focus-visible, .active),
+body .command-trigger:hover,
+body .theme-button:hover,
+body .command-mobile-trigger:hover {
+  background: var(--theme-wash);
+  color: var(--primary-light);
+}
+
+body .site-header .nav-cta,
+body .command-trigger kbd {
+  border-color: var(--glass-border-hover);
+}
+
+body .hero-copy h1,
+body .section-heading h2,
+body .feature-card h3,
+body .work-card h3,
+body .insight-card h3,
+body .cta-panel h2,
+body .device-footer strong,
+body .prose :is(h1, h2, h3) {
+  color: var(--dark-text);
+  text-shadow: none;
+}
+
+body .gradient-text {
+  background-image: linear-gradient(108deg, var(--primary-light), var(--primary));
+}
+
+body .hero-subtitle,
+body.light .section-heading p:not(.section-label),
+body.light .feature-card p,
+body.light .work-card p,
+body.light .insight-card p,
+body.light .cta-panel p {
+  color: var(--dark-text-muted);
+  text-shadow: none;
+}
+
+body .aurora-eyebrow,
+body .work-tag,
+body .work-tag:is(.violet, .blue),
+body .featured-project-badge,
+body .icon-badge,
+body .icon-badge:is(.violet, .blue) {
+  background: var(--theme-wash);
+  border-color: var(--glass-border);
+  color: var(--primary-light);
+  box-shadow: none;
+}
+
+body .status-light {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--theme-wash);
+}
+
+/* Matte champagne actions: no neon bloom or extruded button base. */
+body .btn-glow,
+body .primary-action,
+body .filter-btn.active {
+  background: var(--gradient-primary);
+  color: var(--theme-action);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+body .btn-glow:hover,
+body .primary-action:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+body .primary-action:active {
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+body .btn-glow::after {
+  opacity: 0;
+}
+
+body .btn-outline,
+body .secondary-action {
+  border-color: var(--glass-border-hover);
+  color: var(--dark-text);
+  background: transparent;
+}
+
+body .btn-outline:hover,
+body .secondary-action:hover {
+  border-color: var(--primary);
+  color: var(--primary-light);
+  background: var(--theme-wash);
+  box-shadow: none;
+}
+
+body .glass-card,
+body .project-card,
+body.landing-page .work-card,
+body .command-panel {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), var(--shadow-md);
+}
+
+body .glass-card:hover,
+body .project-card:hover,
+body.landing-page :is(.feature-card, .insight-card):hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+body .aurora-device,
+body.light .aurora-device {
+  background: linear-gradient(145deg, var(--theme-wash), transparent 58%), var(--dark-surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--glass-border);
+}
+
+body .aurora-device::before {
+  background: radial-gradient(ellipse at 50% 45%, var(--theme-wash), transparent 65%);
+}
+
+body .device-toolbar,
+body .device-footer,
+body .mobile-menu,
+body .landing-section,
+body .section-muted,
+body .hero-metrics {
+  border-color: var(--theme-rule);
+}
+
+body .profile-orbit,
+body .floating-chip,
+body .glass-panel,
+body .stack-pill,
+body .device-footer div,
+body .now-card {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+body .profile-orbit img {
+  border-color: var(--glass-border-hover);
+}
+
+body .hero-metrics div {
+  background: transparent;
+  border-color: var(--theme-rule);
+}
+
+body .section-muted,
+body .signal-strip {
+  background: var(--theme-wash);
+}
+
+body .cta-panel {
+  background: linear-gradient(120deg, var(--theme-wash), transparent 75%), var(--dark-surface);
+}
+
+body .feature-card li::before {
+  box-shadow: none;
+}
+
+body .scroll-progress {
+  background: var(--theme-rule);
+}
+
+body .scroll-progress span {
+  box-shadow: none;
+}
+
+body .command-item:is(:hover, .active) {
+  background: var(--theme-wash);
+  border-color: var(--glass-border-hover);
+}
+
+/* Legacy utility and inline light-theme colors use the same warm neutrals. */
+body .text-white,
+body.light .text-darkText {
+  color: var(--dark-text);
+}
+
+body .btn-glow.text-white,
+body .filter-btn.active.text-white {
+  color: var(--theme-action);
+}
+
+body .text-gray-300,
+body .text-gray-400,
+body.light .text-darkMuted,
+body.light .prose p,
+body.light .prose li {
+  color: var(--dark-text-muted);
+}
+
+body .text-gray-500 {
+  color: var(--dark-text-subtle);
+}
+
+body .bg-gray-700,
+body .bg-gray-800 {
+  background-color: var(--dark-elevated);
+}
+
+body .border-gray-500,
+body .border-gray-600 {
+  border-color: var(--glass-border-hover);
+}
+
+body.light input,
+body.light textarea {
+  color: var(--dark-text) !important;
+  background-color: var(--dark-surface) !important;
+}
+
+body input:focus,
+body textarea:focus {
+  box-shadow: 0 0 0 3px var(--theme-wash);
+}
+
+body .prose :not(pre) > code {
+  color: var(--primary-light);
+}
+
+/* Retain the existing cursor interaction, but remove its electric-blue glow. */
+body .mnxtr-cursor-ring::before,
+body .mnxtr-cursor.is-interactive .mnxtr-cursor-ring::before,
+body .mnxtr-click-ripple {
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+body .mnxtr-cursor-ring::after,
+body .mnxtr-cursor.is-interactive .mnxtr-cursor-ring::after {
+  background: linear-gradient(90deg, transparent 19%, var(--primary) 19% 27%, transparent 27% 73%, var(--primary) 73% 81%, transparent 81%);
+}
+
+body .mnxtr-cursor-core {
+  box-shadow: none;
+}
+
+@media (prefers-contrast: more) {
+  body {
+    --dark-text-muted: #e0dcd4;
+    --dark-text-subtle: #c3beb5;
+    --glass-border: #81796d;
+  }
+
+  body.light {
+    --dark-text-muted: #403a30;
+    --dark-text-subtle: #51493d;
+    --glass-border: #8b7d68;
+  }
+}

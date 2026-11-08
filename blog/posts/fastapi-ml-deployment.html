@@ -8,7 +8,7 @@
     content="Complete guide to deploying machine learning models in production using FastAPI. Learn best practices for performance, monitoring, and scalability." />
   <meta name="keywords" content="FastAPI, machine learning, ML deployment, production, model serving, Python" />
   <meta name="author" content="Mohammad Mansib Newaz" />
-  <meta name="theme-color" content="#030507" />
+  <meta name="theme-color" content="#101113" />
   
   <!-- Open Graph Tags -->
   <meta property="og:type" content="article" />
@@ -51,89 +51,97 @@
   <title>Deploying Machine Learning Models with FastAPI | Blog</title>
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/styles.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
   
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            primary: "#73F6D2",
-            "primary-light": "#818CF8",
-            "primary-dark": "#4F46E5",
-            accent: "#8AA3FF",
-            "accent-light": "#A78BFA",
-            secondary: "#9C7CFF",
-            darkBg: "#030507",
-            darkSurface: "#070B0F",
-            darkText: "#EDF7F2",
-            darkMuted: "#A5B5B0",
-          },
-        },
-      },
-    };
-  </script>
   <style>
     .prose {
       max-width: none;
     }
 
     .prose h2 {
-      @apply text-2xl font-bold mt-8 mb-4 text-white;
+      font-size: 1.5rem;
+      line-height: 2rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #fff;
     }
 
     .prose h3 {
-      @apply text-xl font-bold mt-6 mb-3 text-white;
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
     }
 
     .prose p {
-      @apply text-darkMuted leading-relaxed mb-4;
+      color: var(--dark-text-muted);
+      line-height: 1.625;
+      margin-bottom: 1rem;
     }
 
     .prose ul,
     .prose ol {
-      @apply mb-4 pl-6;
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
     }
 
     .prose li {
-      @apply text-darkMuted mb-2;
+      color: var(--dark-text-muted);
+      margin-bottom: 0.5rem;
     }
 
     .prose code {
-      @apply bg-darkSurface px-2 py-1 rounded text-pink-400 font-mono text-sm;
+      background-color: var(--dark-surface);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      color: #f472b6;
+      font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
     }
 
     .prose pre {
-      @apply bg-darkSurface border border-white/10 rounded-lg p-4 overflow-x-auto mb-4;
+      background-color: var(--dark-surface);
+      border: 1px solid rgb(255 255 255 / 0.1);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
     }
 
     .prose pre code {
-      @apply bg-transparent p-0 text-inherit;
+      background-color: transparent;
+      padding: 0;
+      color: inherit;
     }
 
     .light .prose h2,
     .light .prose h3 {
-      @apply text-gray-900;
+      color: #111827;
     }
 
     .light .prose p,
     .light .prose li,
     .light .prose ul,
     .light .prose ol {
-      @apply text-gray-700;
+      color: #374151;
     }
 
     .light .prose code {
-      @apply bg-gray-100 text-pink-600;
+      background-color: #f3f4f6;
+      color: #9d174d;
     }
 
     .light .prose pre {
-      @apply bg-gray-100 border-gray-300;
+      background-color: #f3f4f6;
+      border-color: #d1d5db;
     }
   </style>
+  <link rel="stylesheet" href="/theme.css" />
 </head>
 
 <body class="bg-gradient-to-br from-darkBg via-slate-900 to-indigo-950 text-darkText min-h-screen flex flex-col">

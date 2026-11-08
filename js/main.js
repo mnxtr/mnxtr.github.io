@@ -6,6 +6,8 @@
 
 import '../styles.css';
 import '../taste.css';
+import '../theme.css';
+
 import { initTheme } from './theme.js';
 import { initMobileMenu } from './menu.js';
 import { initScrollNavigation, initScrollProgress, initScrollReveal } from './scroll-reveal.js';
