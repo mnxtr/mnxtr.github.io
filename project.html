@@ -101,6 +101,7 @@
       }
     </style>
     <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="features.css" />
   </head>
 
   <body
@@ -220,7 +221,7 @@
 
     <!-- Projects Section -->
     <main class="relative z-10 flex-grow container mx-auto py-16 px-4">
-      <div class="text-center mb-12 reveal">
+      <div class="text-center mb-12 reveal" data-hero>
         <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-3">My Projects</h1>
         <p class="text-darkMuted text-lg">
           Web applications and backend systems first, with AI integrated where it adds value
@@ -228,31 +229,25 @@
       </div>
 
       <!-- Filter Buttons -->
-      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal reveal-delay-1">
-        <button
-          class="filter-btn active px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-accent text-white border border-transparent font-medium transition-all"
-          data-filter="all"
-        >
+      <div
+        class="project-filters flex flex-wrap justify-center gap-3 mb-12 reveal reveal-delay-1"
+        data-project-filters
+        role="group"
+        aria-label="Filter projects by technology"
+      >
+        <button type="button" data-project-filter="all" aria-pressed="true">
           All
         </button>
-        <button
-          class="filter-btn px-6 py-2.5 rounded-full bg-darkSurface/50 text-darkMuted border border-white/10 hover:border-primary hover:text-white font-medium transition-all"
-          data-filter="ml"
-        >
+        <button type="button" data-project-filter="ai" aria-pressed="false">
           AI Integration
         </button>
-        <button
-          class="filter-btn px-6 py-2.5 rounded-full bg-darkSurface/50 text-darkMuted border border-white/10 hover:border-primary hover:text-white font-medium transition-all"
-          data-filter="web"
-        >
-          Web Development
+        <button type="button" data-project-filter="fastapi" aria-pressed="false">
+          FastAPI
         </button>
-        <button
-          class="filter-btn px-6 py-2.5 rounded-full bg-darkSurface/50 text-darkMuted border border-white/10 hover:border-primary hover:text-white font-medium transition-all"
-          data-filter="backend"
-        >
-          Backend
+        <button type="button" data-project-filter="postgresql" aria-pressed="false">
+          PostgreSQL
         </button>
+        <button type="button" data-project-filter="python" aria-pressed="false">Python</button>
       </div>
 
       <!-- Projects Grid -->
@@ -261,9 +256,10 @@
         <div
           class="project-card bg-darkSurface/60 backdrop-blur-xl text-darkText rounded-2xl overflow-hidden reveal"
           data-category="ml"
+          data-tech="Python Scikit-learn TensorFlow AI"
         >
           <div class="relative overflow-hidden group">
-            <picture>
+            <picture class="block skeleton">
               <source srcset="img/optimized/EKG.webp" type="image/webp" />
               <img
                 src="img/optimized/EKG.jpg"
@@ -330,9 +326,10 @@
           id="traffic-sign-detection"
           class="project-card bg-darkSurface/60 backdrop-blur-xl text-darkText rounded-2xl overflow-hidden reveal reveal-delay-1"
           data-category="ml"
+          data-tech="Python YOLO11 PyTorch OpenCV AI"
         >
           <div class="relative overflow-hidden group">
-            <picture>
+            <picture class="block skeleton">
               <source srcset="img/optimized/traffic-signs.webp" type="image/webp" />
               <img
                 src="img/optimized/traffic-signs.jpg"
@@ -429,9 +426,10 @@
         <div
           class="project-card bg-darkSurface/60 backdrop-blur-xl text-darkText rounded-2xl overflow-hidden reveal reveal-delay-2"
           data-category="ml web backend"
+          data-tech="PostgreSQL Supabase RAG LLM AI"
         >
           <div class="relative overflow-hidden group">
-            <picture>
+            <picture class="block skeleton">
               <source srcset="img/optimized/manufactureDBMS.webp" type="image/webp" />
               <img
                 src="img/optimized/manufactureDBMS.jpg"
@@ -505,9 +503,10 @@
         <div
           class="project-card bg-darkSurface/60 backdrop-blur-xl text-darkText rounded-2xl overflow-hidden reveal"
           data-category="backend web"
+          data-tech="Python FastAPI PostgreSQL"
         >
           <div class="relative overflow-hidden group">
-            <picture>
+            <picture class="block skeleton">
               <source srcset="img/optimized/crm.webp" type="image/webp" />
               <img
                 src="img/optimized/crm.jpg"
@@ -651,43 +650,21 @@
         document.getElementById('menuToggle').classList.toggle('open');
         document.getElementById('mobileMenu').classList.toggle('open');
       });
+    </script>
 
-      // Filter
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.filter-btn').forEach((b) => {
-            b.classList.remove('active');
-            b.classList.remove(
-              'bg-gradient-to-r',
-              'from-primary',
-              'to-accent',
-              'text-white',
-              'border-transparent',
-            );
-            b.classList.add('bg-darkSurface/50', 'text-darkMuted', 'border-white/10');
-          });
-          btn.classList.add('active');
-          btn.classList.add(
-            'bg-gradient-to-r',
-            'from-primary',
-            'to-accent',
-            'text-white',
-            'border-transparent',
-          );
-          btn.classList.remove('bg-darkSurface/50', 'text-darkMuted', 'border-white/10');
-
-          const filter = btn.dataset.filter;
-          document.querySelectorAll('.project-card').forEach((card) => {
-            const cats = card.dataset.category.split(' ');
-            if (filter === 'all' || cats.includes(filter)) {
-              card.classList.remove('hidden-card');
-              card.style.position = 'relative';
-            } else {
-              card.classList.add('hidden-card');
-            }
-          });
-        });
-      });
+    <button
+      id="backToTop"
+      type="button"
+      class="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >↑</button>
+    <script type="module">
+      import { initBackToTop, initImageSkeletons, initProjectFilters } from './js/portfolio-features.js';
+      initProjectFilters();
+      initBackToTop();
+      initImageSkeletons();
     </script>
 
     <!-- Three.js 3D Scene Module -->

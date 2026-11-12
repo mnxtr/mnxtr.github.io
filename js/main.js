@@ -7,6 +7,7 @@
 import '../styles.css';
 import '../taste.css';
 import '../theme.css';
+import '../features.css';
 
 import { initTheme } from './theme.js';
 import { initMobileMenu } from './menu.js';
@@ -14,6 +15,8 @@ import { initScrollNavigation, initScrollProgress, initScrollReveal } from './sc
 import { initTypewriter } from './typewriter.js';
 import { initThreeScenes } from './three-scene.js';
 import { createPortfolioRetriever } from './rag-search.js';
+import { readRecentSearches, rememberSearch } from './recent-searches.js';
+import { initBackToTop, initImageSkeletons, initProjectFilters } from './portfolio-features.js';
 
 // Command Palette
 const commandItems = [
@@ -85,6 +88,23 @@ function initCommandPalette() {
     return;
   }
 
+  // Keep live search status separate so updates never erase the keyboard hints.
+  let status = hint?.querySelector('[data-command-status]');
+  if (hint && !status) {
+    status = document.createElement('span');
+    status.dataset.commandStatus = '';
+    const shortcuts = document.createElement('span');
+    shortcuts.className = 'command-shortcuts';
+    [['Ctrl+K / ⌘K', 'Open'], ['↑↓', 'Navigate'], ['Enter', 'Select'], ['Esc', 'Close']]
+      .forEach(([label, description]) => {
+        const key = document.createElement('kbd');
+        key.textContent = label;
+        key.title = description;
+        shortcuts.appendChild(key);
+      });
+    hint.replaceChildren(status, shortcuts);
+  }
+
   const portfolioRetriever = createPortfolioRetriever();
   let filteredItems = commandItems.map((item) => ({ ...item, kind: 'navigation' }));
   let activeIndex = 0;
@@ -93,25 +113,42 @@ function initCommandPalette() {
   results.setAttribute('aria-live', 'polite');
 
   const navigateToCommand = (item) => {
+    if (item.kind === 'recent') {
+      input.value = item.title;
+      filter();
+      input.focus();
+      return;
+    }
+    rememberSearch(currentQuery);
     close();
     window.location.href = item.url;
   };
 
   const updateStatusText = () => {
     if (!currentQuery) {
-      if (title) title.textContent = 'Navigate';
-      if (hint) hint.textContent = 'Search the portfolio or use arrow keys and Enter.';
+      if (title) {
+        title.textContent = 'Navigate';
+      }
+      if (status) {
+        status.textContent = 'Search the portfolio or use arrow keys and Enter.';
+      }
       return;
     }
 
-    if (title) title.textContent = 'Portfolio retrieval';
+    if (title) {
+      title.textContent = 'Portfolio retrieval';
+    }
 
     if (portfolioRetriever.status === 'loading') {
-      if (hint) hint.textContent = 'Loading the portfolio knowledge index…';
+      if (status) {
+        status.textContent = 'Loading the portfolio knowledge index…';
+      }
     } else if (portfolioRetriever.status === 'error') {
-      if (hint) hint.textContent = 'Knowledge search is unavailable; navigation search still works.';
-    } else if (hint) {
-      hint.textContent = `${filteredItems.length} relevant result${filteredItems.length === 1 ? '' : 's'} found.`;
+      if (status) {
+        status.textContent = 'Knowledge search is unavailable; navigation search still works.';
+      }
+    } else if (status) {
+      status.textContent = `${filteredItems.length} relevant result${filteredItems.length === 1 ? '' : 's'} found.`;
     }
   };
 
@@ -155,7 +192,12 @@ function initCommandPalette() {
     const normalizedQuery = currentQuery.toLowerCase();
 
     if (!currentQuery) {
-      filteredItems = commandItems.map((item) => ({ ...item, kind: 'navigation' }));
+      filteredItems = [
+        ...readRecentSearches().map((query) => ({
+          title: query, description: 'Recent search · Search again', kind: 'recent',
+        })),
+        ...commandItems.map((item) => ({ ...item, kind: 'navigation' })),
+      ];
       activeIndex = 0;
       render();
       return;
@@ -168,9 +210,9 @@ function initCommandPalette() {
     const knowledgeResults =
       portfolioRetriever.status === 'ready'
         ? portfolioRetriever.search(currentQuery).map((item) => ({
-            ...item,
-            kind: 'knowledge',
-          }))
+          ...item,
+          kind: 'knowledge',
+        }))
         : [];
 
     const knowledgeUrls = new Set(knowledgeResults.map((item) => item.url));
@@ -205,11 +247,15 @@ function initCommandPalette() {
 
   portfolioRetriever.ready
     .then(() => {
-      if (currentQuery) filter();
+      if (currentQuery) {
+        filter();
+      }
     })
     .catch((error) => {
       console.warn('Portfolio retrieval index could not be loaded:', error);
-      if (currentQuery) render();
+      if (currentQuery) {
+        render();
+      }
     });
 
   document.addEventListener('keydown', (event) => {
@@ -250,7 +296,7 @@ function initCommandPalette() {
     }
   });
 
-  render();
+  filter();
 }
 
 function shouldEnableThreeScenes() {
@@ -277,6 +323,11 @@ function initPortfolio() {
 
     // Initialize command palette and portfolio retrieval
     initCommandPalette();
+    if (/\/project\.html$/.test(window.location.pathname) || document.querySelector('[data-project-filters]')) {
+      initProjectFilters();
+    }
+    initBackToTop();
+    initImageSkeletons();
 
     // Treat Three.js as progressive enhancement, not required content.
     if (shouldEnableThreeScenes()) {

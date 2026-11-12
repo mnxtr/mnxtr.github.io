@@ -470,7 +470,7 @@
 
           <div class="work-grid">
             <article class="work-card glass-card reveal reveal-delay-1">
-              <picture>
+              <picture class="block skeleton">
                 <source srcset="img/optimized/crm.webp" type="image/webp" />
                 <img
                   src="img/optimized/crm.jpg"
@@ -493,7 +493,7 @@
             </article>
 
             <article class="work-card glass-card reveal reveal-delay-2">
-              <picture>
+              <picture class="block skeleton">
                 <source srcset="img/optimized/manufactureDBMS.webp" type="image/webp" />
                 <img
                   src="img/optimized/manufactureDBMS.jpg"
@@ -516,7 +516,7 @@
             </article>
 
             <article class="work-card glass-card reveal reveal-delay-3">
-              <picture>
+              <picture class="block skeleton">
                 <source srcset="img/optimized/traffic-signs.webp" type="image/webp" />
                 <img
                   src="img/optimized/traffic-signs.jpg"
@@ -728,7 +728,15 @@
         </div>
         <div class="command-content">
           <p class="command-title">Navigate</p>
-          <p class="command-hint">Use arrow keys and Enter, or click a result.</p>
+          <p class="command-hint">
+            <span data-command-status>Search the portfolio or use arrow keys and Enter.</span>
+            <span class="command-shortcuts">
+              <span><kbd>Ctrl+K</kbd> / <kbd>⌘K</kbd> Open</span>
+              <span><kbd>↑↓</kbd> Navigate</span>
+              <span><kbd>Enter</kbd> Select</span>
+              <span><kbd>Esc</kbd> Close</span>
+            </span>
+          </p>
           <div id="commandResults" class="command-results" role="listbox"></div>
         </div>
       </div>
@@ -778,6 +786,14 @@
         });
       });
     </script>
+    <button
+      id="backToTop"
+      type="button"
+      class="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >↑</button>
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="/js/immersive.js"></script>
   </body>
