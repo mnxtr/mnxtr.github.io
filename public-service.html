@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mohammad Mansib Newaz's public-sector portfolio in Bangladesh: applied AI, cybersecurity research, secure software systems, and responsible digital transformation." />
+    <meta name="author" content="Mohammad Mansib Newaz" />
+    <meta name="theme-color" content="#101113" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Public Service Portfolio | Mohammad Mansib Newaz" />
+    <meta property="og:description" content="Engineering, applied AI, and evidence-based cyber threat research for Bangladesh's public institutions." />
+    <meta property="og:url" content="https://mnxtr.github.io/public-service.html" />
+    <meta property="og:image" content="https://mnxtr.github.io/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mnxtr.github.io/img/og-image.png" />
+    <link rel="canonical" href="https://mnxtr.github.io/public-service.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./theme.css" />
+    <title>Public Service Portfolio | Mohammad Mansib Newaz</title>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"Public Service Portfolio | Mohammad Mansib Newaz","url":"https://mnxtr.github.io/public-service.html","description":"Engineering projects, applied AI, and cyber threat research relevant to public service in Bangladesh.","creator":{"@type":"Person","name":"Mohammad Mansib Newaz","url":"https://mnxtr.github.io/"}}
+    </script>
+    <style>
+      .public-service { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; color: var(--dark-text); background: var(--dark-bg); }
+      .ps-shell { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; }
+      .ps-header { border-bottom: 1px solid var(--glass-border); background: var(--dark-bg); }
+      .ps-nav { min-height: 4.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding-block: 1rem; }
+      .ps-links { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.4rem; font-size: .88rem; }
+      .ps-links a { color: var(--dark-text-muted); text-decoration: none; }
+      .ps-links a:hover, .ps-links a[aria-current="page"] { color: var(--primary); }
+      .ps-theme { border: 1px solid var(--glass-border); border-radius: .5rem; color: var(--dark-text); background: var(--dark-surface); padding: .4rem .7rem; cursor: pointer; font: inherit; }
+      .ps-hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding: clamp(3rem, 8vw, 6.4rem) 0; }
+      .ps-kicker { color: var(--primary); font-size: .82rem; font-weight: 650; letter-spacing: .06em; }
+      .ps-hero h1 { font-size: clamp(2.5rem, 6.5vw, 5.2rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; margin: .8rem 0 1.2rem; color: var(--dark-text); }
+      .ps-hero h1 span { color: var(--primary); }
+      .ps-lead { font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.75; max-width: 62ch; color: var(--dark-text-muted); }
+      .ps-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.7rem; }
+      .ps-btn { display: inline-flex; min-height: 44px; align-items: center; padding: .65rem 1.05rem; border-radius: .55rem; border: 1px solid var(--glass-border); color: var(--dark-text); text-decoration: none; font-weight: 600; }
+      .ps-btn.primary { background: var(--primary); color: var(--dark-bg); border-color: var(--primary); }
+      .ps-btn:hover { border-color: var(--primary); }
+      .ps-profile { padding: 1.4rem; border: 1px solid var(--glass-border); background: var(--dark-surface); border-radius: .9rem; }
+      .ps-profile img { width: 110px; height: 110px; object-fit: cover; border: 1px solid var(--glass-border); border-radius: .85rem; margin-bottom: 1.1rem; }
+      .ps-profile strong { display: block; font-size: 1.15rem; font-weight: 650; line-height: 1.3; }
+      .ps-profile p { margin-top: .5rem; font-size: .9rem; line-height: 1.55; color: var(--dark-text-muted); }
+      .ps-section { border-top: 1px solid var(--glass-border); padding: clamp(2rem, 5vw, 4rem) 0; }
+      .ps-section h2 { font-size: clamp(1.75rem, 3.5vw, 2.7rem); color: var(--dark-text); line-height: 1.15; letter-spacing: -.035em; font-weight: 650; margin-bottom: .7rem; }
+      .ps-intro { color: var(--dark-text-muted); max-width: 70ch; line-height: 1.7; margin-bottom: 1.7rem; }
+      .ps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+      .ps-card { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 1.35rem; background: var(--dark-surface); border: 1px solid var(--glass-border); border-radius: .8rem; }
+      .ps-status { color: var(--primary); font-size: .78rem; font-weight: 650; margin-bottom: .7rem; }
+      .ps-card h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 650; color: var(--dark-text); margin-bottom: .5rem; }
+      .ps-card p { font-size: .95rem; line-height: 1.65; color: var(--dark-text-muted); margin-bottom: .8rem; }
+      .ps-card p:last-child { margin-bottom: 0; }
+      .ps-card .ps-note { font-size: .8rem; }
+      .ps-card a, .ps-pathways a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+      .ps-card > a:last-child { margin-top: auto; padding-top: .4rem; }
+      .ps-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; width: 100%; margin: .35rem 0 .9rem; }
+      .ps-metrics div { border-top: 1px solid var(--glass-border); padding-top: .7rem; }
+      .ps-metrics dd { font-size: 1.25rem; font-weight: 650; color: var(--dark-text); }
+      .ps-metrics dt { font-size: .75rem; color: var(--dark-text-muted); }
+      .ps-pathways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+      .ps-pathways article { border-bottom: 1px solid var(--glass-border); padding: .2rem 0 1.1rem; }
+      .ps-pathways h3 { color: var(--dark-text); font-size: 1.05rem; font-weight: 650; margin-bottom: .4rem; }
+      .ps-pathways p, .ps-commitment p { color: var(--dark-text-muted); line-height: 1.7; }
+      .ps-commitment { background: var(--dark-surface); border: 1px solid var(--glass-border); border-radius: .85rem; padding: clamp(1.4rem, 4vw, 2.6rem); }
+      .ps-commitment h2 { margin-bottom: .75rem; }
+      .ps-footer { border-top: 1px solid var(--glass-border); color: var(--dark-text-muted); padding: 1.4rem 0; font-size: .85rem; }
+      .ps-footer a { color: var(--primary); }
+      .public-service :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+      @media(max-width: 820px) { .ps-hero { grid-template-columns: minmax(0,1fr); } .ps-profile { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 0 1rem; align-items: center; } .ps-profile img { width: 80px; height: 80px; grid-row: span 2; margin: 0; } .ps-profile p { margin: 0; } .ps-grid { grid-template-columns: minmax(0,1fr); } }
+      @media(max-width: 520px) { .ps-pathways { grid-template-columns: minmax(0,1fr); } .ps-nav { justify-content: flex-start; } .ps-links { gap: .55rem 1rem; } }
+      @media print { .public-service { background: white !important; color: #111 !important; } .ps-header, .ps-actions, .ps-footer { display: none; } .ps-shell { width: 100%; } .ps-hero { grid-template-columns: minmax(0,1fr); padding: 0 0 1rem; } .ps-profile { display: none; } .ps-grid, .ps-pathways { display: block; } .ps-card, .ps-commitment { background: white !important; border-color: #aaa; margin-bottom: .7rem; break-inside: avoid; } .public-service h1, .public-service h2, .public-service h3, .public-service p, .public-service span, .public-service dt, .public-service dd, .public-service a { color: #111 !important; } .ps-section { padding: 1rem 0; } }
+    </style>
+  </head>
+  <body class="public-service">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="ps-header">
+      <nav class="ps-shell ps-nav" aria-label="Main navigation">
+        <a class="brand-mark" href="index.html" aria-label="Mohammad Mansib Newaz — Home">MN<span class="brand-dot">.</span></a>
+        <div class="ps-links">
+          <a href="index.html">Home</a>
+          <a href="project.html">Projects</a>
+          <a href="resume.html">Resume</a>
+          <a href="public-service.html" aria-current="page">Public service</a>
+          <a href="contact.html">Contact</a>
+          <button type="button" class="ps-theme" id="themeToggle" aria-label="Toggle light or dark theme">Theme</button>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content" class="ps-shell">
+      <section class="ps-hero" aria-labelledby="ps-title">
+        <div>
+          <p class="ps-kicker">Bangladesh · Public-sector portfolio</p>
+          <h1 id="ps-title">Engineering for <span>public service.</span></h1>
+          <p class="ps-lead">I am a final-year Computer Science and Engineering student at North South University, interested in secure digital systems, applied artificial intelligence and evidence-based cyber threat research. I aim to help public institutions make technology more dependable, accessible and accountable.</p>
+          <div class="ps-actions">
+            <a class="ps-btn primary" href="#public-projects">Explore selected work</a>
+            <a class="ps-btn" href="resume.html">View resume</a>
+            <a class="ps-btn" href="contact.html">Get in touch</a>
+          </div>
+        </div>
+        <aside class="ps-profile" aria-label="Candidate profile">
+          <img src="img/optimized/avatar.webp" alt="Mohammad Mansib Newaz" width="110" height="110" decoding="async" />
+          <strong>Mohammad Mansib Newaz</strong>
+          <p>Dhaka, Bangladesh<br />North South University · CSE, degree in progress</p>
+        </aside>
+      </section>
+
+      <section class="ps-section" id="public-projects" aria-labelledby="public-projects-title">
+        <h2 id="public-projects-title">Selected work</h2>
+        <p class="ps-intro">Academic engineering, independent development and research proposals with potential applications in public-sector technology.</p>
+        <div class="ps-grid">
+          <article class="ps-card">
+            <span class="ps-status">Academic project</span>
+            <h3>Bangladeshi traffic sign detection</h3>
+            <p>YOLOv11n, PyTorch and OpenCV training and evaluation workflows with image, video and webcam inference. Relevant to transport research and road safety.</p>
+            <dl class="ps-metrics">
+              <div><dt>mAP@50</dt><dd>99.45%</dd></div>
+              <div><dt>CPU inference</dt><dd>22.2 FPS</dd></div>
+              <div><dt>Dataset classes</dt><dd>29</dd></div>
+              <div><dt>Model size</dt><dd>5.2 MB</dd></div>
+            </dl>
+            <p class="ps-note">Project-reported results; independent validation is pending. No road infrastructure deployment is claimed.</p>
+            <a href="https://github.com/mnxtr/CSE499B">Project repository</a>
+          </article>
+          <article class="ps-card">
+            <span class="ps-status">In development</span>
+            <h3>MIOS / Linora</h3>
+            <p>Manufacturing intelligence software exploring document retrieval, tenant-aware APIs, read-only analytics and operational reporting with FastAPI, PostgreSQL and pgvector.</p>
+            <p>Methods may transfer to industrial modernization, records management and audit-friendly information workflows.</p>
+            <p class="ps-note">Production readiness for confidential information has not been established.</p>
+            <a href="https://github.com/mnxtr/M_I_OS">Project repository</a>
+          </article>
+          <article class="ps-card">
+            <span class="ps-status">Research proposal</span>
+            <h3>Bilingual cyber threat intelligence</h3>
+            <p>A proposed Bangla and English retrieval-augmented generation (RAG) assistant using public cybersecurity advisories, dated evidence and explicit uncertainty handling.</p>
+            <p>Compares keyword, multilingual semantic and hybrid retrieval, with an evidence check against unsupported claims.</p>
+            <p class="ps-note">Independent research proposal, not an operational government system; public source material only.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ps-section" aria-labelledby="ps-skills">
+        <h2 id="ps-skills">Technical competencies</h2>
+        <div class="ps-grid">
+          <article class="ps-card"><h3>Software &amp; data systems</h3><p>Python, JavaScript, SQL, React, FastAPI, REST APIs, PostgreSQL and structured document workflows.</p></article>
+          <article class="ps-card"><h3>Applied AI &amp; research</h3><p>Computer vision, YOLO, PyTorch, embeddings, retrieval-augmented generation, evaluation design and source-grounded analysis.</p></article>
+          <article class="ps-card"><h3>Security-aware engineering</h3><p>Authentication, access-control design, defensive security review, Git, Docker, Linux and deployment verification.</p></article>
+        </div>
+      </section>
+
+      <section class="ps-section" aria-labelledby="ps-ai">
+        <h2 id="ps-ai">Responsible AI-assisted work</h2>
+        <p class="ps-intro">I use ChatGPT and other AI-assisted tools to structure requirements, compare architectures, prepare evaluation plans, troubleshoot implementation issues and accelerate learning. AI-generated output is a draft, not authoritative evidence.</p>
+        <div class="ps-pathways">
+          <article><h3>Research with provenance</h3><p>Trace material claims to original sources; distinguish confirmed findings from uncertainty.</p></article>
+          <article><h3>Engineering with verification</h3><p>Review code, evaluate models and test system behavior before relying on results.</p></article>
+          <article><h3>Privacy and confidentiality</h3><p>Use authorized tools only; keep personal or sensitive institutional information out of unapproved systems.</p></article>
+          <article><h3>Human accountability</h3><p>Keep final decisions and responsibility with authorized people, especially in consequential public-sector work.</p></article>
+        </div>
+      </section>
+
+      <section class="ps-section" aria-labelledby="ps-pathways">
+        <h2 id="ps-pathways">Public-sector career interests</h2>
+        <p class="ps-intro">Entry-level technical and research pathways I hope to pursue through appropriate recruitment processes.</p>
+        <div class="ps-pathways">
+          <article><h3>Government ICT &amp; digital services</h3><p>Secure applications, information systems and digital transformation, including work relevant to the <a href="https://bcc.gov.bd/">Bangladesh Computer Council</a>.</p></article>
+          <article><h3>Cybersecurity &amp; threat intelligence</h3><p>Defensive research, incident analysis and source-grounded technical assessment, aligned with work such as <a href="https://www.cirt.gov.bd/">BGD e-GOV CIRT</a>.</p></article>
+          <article><h3>Intelligence research &amp; decision support</h3><p>Lawful open-source analysis, evidence evaluation and communicating confidence without overstating conclusions.</p></article>
+          <article><h3>Applied AI &amp; transport technology</h3><p>Efficient vision models, analytics, document intelligence and accessible operational dashboards.</p></article>
+        </div>
+        <p class="ps-intro" style="margin-top:1.25rem;margin-bottom:0">These are career interests, not government appointments, official affiliations, current vacancies or statements of recruitment eligibility.</p>
+      </section>
+      <section class="ps-section" aria-labelledby="ps-commitment">
+        <div class="ps-commitment">
+          <h2 id="ps-commitment">Public-service commitment</h2>
+          <p>I seek an opportunity to contribute disciplined engineering and objective analysis to the people of Bangladesh. My professional principles are lawful conduct, political impartiality in official duties, protection of sensitive information, continual learning and accountable technology adoption.</p>
+          <div class="ps-actions"><a class="ps-btn primary" href="contact.html">Contact me</a><a class="ps-btn" href="https://github.com/mnxtr">GitHub</a></div>
+        </div>
+      </section>
+    </main>
+    <footer class="ps-footer"><div class="ps-shell">© 2026 Mohammad Mansib Newaz · <a href="index.html">Full portfolio</a></div></footer>
+    <script type="module">
+      import { setupTheme } from './js/theme.js';
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('theme') === 'light');
+      } catch {}
+      setupTheme('themeToggle', 'sunIcon', 'moonIcon');
+    </script>
+  </body>
+</html>
