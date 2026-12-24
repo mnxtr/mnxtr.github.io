@@ -50,6 +50,11 @@ const commandItems = [
   { title: 'Security Radar', description: 'Track vulnerability advisories and exploited CVEs', url: '/security/' },
   { title: 'Resume', description: 'View experience, skills, and credentials', url: 'resume.html' },
   {
+    title: 'Public Service Portfolio',
+    description: 'Bangladesh public-sector technology, cybersecurity research, and responsible AI',
+    url: 'public-service.html',
+  },
+  {
     title: 'Resume PDF',
     description: 'Open the one-page ATS-friendly resume',
     url: 'mohammad-mansib-newaz-resume.pdf',
