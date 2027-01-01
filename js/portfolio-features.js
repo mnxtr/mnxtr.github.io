@@ -6,25 +6,28 @@ export function initProjectFilters() {
   }
 
   const stacks = new Map();
-  const cardStacks = new Map(cards.map((card) => {
-    const tags = card.dataset.tech.split(/[\s,]+/).filter(Boolean);
-    tags.forEach((tag) => stacks.set(tag.toLowerCase(), tag));
-    return [card, tags.map((tag) => tag.toLowerCase())];
-  }));
+  const cardStacks = new Map(
+    cards.map((card) => {
+      const tags = card.dataset.tech.split(/[\s,]+/).filter(Boolean);
+      tags.forEach((tag) => stacks.set(tag.toLowerCase(), tag));
+      return [card, tags.map((tag) => tag.toLowerCase())];
+    }),
+  );
   let filters = document.querySelector('[data-project-filters]');
   if (!filters) {
     filters = document.createElement('div');
     filters.dataset.projectFilters = '';
     filters.className = 'project-filters';
     const labels = { react: 'React', fastapi: 'FastAPI', ai: 'AI', postgresql: 'PostgreSQL' };
-    [['all', 'All'], ...[...stacks].map(([key, label]) => [key, labels[key] || label])]
-      .forEach(([value, label]) => {
+    [['all', 'All'], ...[...stacks].map(([key, label]) => [key, labels[key] || label])].forEach(
+      ([value, label]) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.projectFilter = value;
         button.textContent = label;
         filters.appendChild(button);
-      });
+      },
+    );
     cards[0].parentElement.before(filters);
   }
   if (filters.dataset.initialized) {
@@ -69,7 +72,9 @@ export function initBackToTop() {
   button.dataset.initialized = 'true';
   const hero = document.querySelector('[data-hero], #hero, .hero, main > section');
   const update = () => {
-    const pastHero = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > window.innerHeight;
+    const pastHero = hero
+      ? hero.getBoundingClientRect().bottom <= 0
+      : window.scrollY > window.innerHeight;
     button.hidden = !pastHero;
   };
   let scheduled = false;

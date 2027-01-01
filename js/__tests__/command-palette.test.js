@@ -8,10 +8,16 @@ jest.mock('../three-scene.js', () => ({ initThreeScenes: jest.fn() }));
 jest.mock('../theme.js', () => ({ initTheme: jest.fn() }));
 jest.mock('../menu.js', () => ({ initMobileMenu: jest.fn() }));
 jest.mock('../scroll-reveal.js', () => ({
-  initScrollReveal: jest.fn(), initScrollProgress: jest.fn(), initScrollNavigation: jest.fn(),
+  initScrollReveal: jest.fn(),
+  initScrollProgress: jest.fn(),
+  initScrollNavigation: jest.fn(),
 }));
 jest.mock('../rag-search.js', () => ({
-  createPortfolioRetriever: () => ({ status: 'ready', search: () => [], ready: Promise.resolve([]) }),
+  createPortfolioRetriever: () => ({
+    status: 'ready',
+    search: () => [],
+    ready: Promise.resolve([]),
+  }),
 }));
 
 test('palette retains HTML keyboard hints and lets keyboard users repeat recent searches', async () => {
@@ -31,7 +37,9 @@ test('palette retains HTML keyboard hints and lets keyboard users repeat recent 
   document.querySelector('.command-item').click();
   expect(palette.classList.contains('open')).toBe(false);
   document.querySelector('[data-command-open]').click();
-  expect(document.querySelector('[data-result-type="recent"] strong').textContent).toBe('Expertise');
+  expect(document.querySelector('[data-result-type="recent"] strong').textContent).toBe(
+    'Expertise',
+  );
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   expect(input.value).toBe('Expertise');
   expect(palette.classList.contains('open')).toBe(true);

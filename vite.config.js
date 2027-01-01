@@ -100,7 +100,7 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true,
-    cors: true,
+    // Keep Vite's restricted localhost CORS policy.
   },
 
   preview: {

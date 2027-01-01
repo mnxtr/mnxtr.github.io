@@ -1,4 +1,11 @@
-import { expandQuery, normalizeText, searchPortfolio } from './rag-search.js';
+import { readFileSync } from 'node:fs';
+import {
+  createPortfolioRetriever,
+  expandQuery,
+  loadPortfolioIndex,
+  normalizeText,
+  searchPortfolio,
+} from './rag-search.js';
 
 const documents = [
   {
@@ -66,5 +73,46 @@ describe('portfolio retrieval', () => {
 
   test('returns no evidence for an unrelated query', () => {
     expect(searchPortfolio(documents, 'marine biology coral reef research')).toEqual([]);
+  });
+});
+
+describe('published portfolio search index', () => {
+  const originalFetch = globalThis.fetch;
+  const originalPath = window.location.pathname;
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    window.history.replaceState(null, '', originalPath);
+  });
+
+  test.each(['/index.html', '/preview/index.html'])(
+    'loads the public search asset relative to %s',
+    async (path) => {
+      window.history.replaceState(null, '', path);
+      const payload = JSON.parse(readFileSync('public/data/portfolio-index.json', 'utf8'));
+      globalThis.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => payload });
+      const retriever = createPortfolioRetriever();
+      await retriever.ready;
+      expect(globalThis.fetch).toHaveBeenCalledWith(
+        new URL('data/portfolio-index.json', document.baseURI),
+      );
+      expect(retriever.status).toBe('ready');
+      expect(retriever.search('YOLO').length).toBeGreaterThan(0);
+    },
+  );
+
+  test('fails cleanly when the index is unavailable', async () => {
+    globalThis.fetch = jest.fn().mockResolvedValue({ ok: false, status: 404 });
+    const retriever = createPortfolioRetriever();
+    await expect(retriever.ready).rejects.toThrow('Unable to load portfolio index (404)');
+    expect(retriever.status).toBe('error');
+    expect(retriever.search('YOLO')).toEqual([]);
+  });
+
+  test('rejects malformed index payloads', async () => {
+    globalThis.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => null });
+    await expect(loadPortfolioIndex()).rejects.toThrow(
+      'Portfolio index is missing a documents array.',
+    );
   });
 });

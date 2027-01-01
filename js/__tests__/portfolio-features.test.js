@@ -20,7 +20,10 @@ describe('Portfolio enhancements', () => {
   test('malformed or unavailable storage does not prevent searching', () => {
     localStorage.setItem('portfolio-recent-searches', 'not json');
     expect(readRecentSearches()).toEqual([]);
-    localStorage.setItem('portfolio-recent-searches', JSON.stringify([null, 4, 'React', 'react', '']));
+    localStorage.setItem(
+      'portfolio-recent-searches',
+      JSON.stringify([null, 4, 'React', 'react', '']),
+    );
     expect(readRecentSearches()).toEqual(['React']);
     const blocked = jest.spyOn(window.Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('Storage blocked');
@@ -40,7 +43,9 @@ describe('Portfolio enhancements', () => {
     document.querySelector('[data-project-filter="react"]').click();
     const cards = [...document.querySelectorAll('[data-tech]')];
     expect(cards.map((card) => card.hidden)).toEqual([false, true, true]);
-    expect(document.querySelector('[data-project-filter="react"]').getAttribute('aria-pressed')).toBe('true');
+    expect(
+      document.querySelector('[data-project-filter="react"]').getAttribute('aria-pressed'),
+    ).toBe('true');
     document.querySelector('[data-project-filter="all"]').click();
     expect(cards.every((card) => !card.hidden)).toBe(true);
     expect(document.querySelector('.project-grid').innerHTML).toBe(original);
@@ -57,29 +62,39 @@ describe('Portfolio enhancements', () => {
     expect(cards.every((card) => card.dataset.tech)).toBe(true);
     initProjectFilters();
     document.querySelector('[data-project-filter="fastapi"]').click();
-    expect(cards.filter((card) => !card.hidden).map((card) => card.querySelector('h3').textContent.trim()))
-      .toEqual(['Customer Relationship Management']);
+    expect(
+      cards
+        .filter((card) => !card.hidden)
+        .map((card) => card.querySelector('h3').textContent.trim()),
+    ).toEqual(['Customer Relationship Management']);
     document.querySelector('[data-project-filter="postgresql"]').click();
     expect(cards.filter((card) => !card.hidden)).toHaveLength(2);
     document.querySelector('[data-project-filter="all"]').click();
     expect(cards.every((card) => !card.hidden)).toBe(true);
   });
 
-  test.each(['index', 'project'])('%s has back-to-top markup and skeletons for every lazy image', (name) => {
-    document.documentElement.innerHTML = page(name);
-    const button = document.getElementById('backToTop');
-    expect(button.getAttribute('aria-label')).toBe('Back to top');
-    expect(button.hidden).toBe(true);
-    const images = [...document.querySelectorAll('img[loading="lazy"]')];
-    expect(images.length).toBeGreaterThan(0);
-    expect(images.every((image) => image.parentElement.classList.contains('skeleton'))).toBe(true);
-  });
+  test.each(['index', 'project'])(
+    '%s has back-to-top markup and skeletons for every lazy image',
+    (name) => {
+      document.documentElement.innerHTML = page(name);
+      const button = document.getElementById('backToTop');
+      expect(button.getAttribute('aria-label')).toBe('Back to top');
+      expect(button.hidden).toBe(true);
+      const images = [...document.querySelectorAll('img[loading="lazy"]')];
+      expect(images.length).toBeGreaterThan(0);
+      expect(images.every((image) => image.parentElement.classList.contains('skeleton'))).toBe(
+        true,
+      );
+    },
+  );
 
   test('back-to-top only appears past the hero and respects reduced motion', () => {
     document.body.innerHTML = '<section id="hero"></section>';
     const rect = jest.spyOn(document.querySelector('#hero'), 'getBoundingClientRect');
     rect.mockReturnValue({ bottom: 100 });
-    const raf = jest.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => callback());
+    const raf = jest
+      .spyOn(window, 'requestAnimationFrame')
+      .mockImplementation((callback) => callback());
     window.scrollTo = jest.fn();
     window.matchMedia = jest.fn(() => ({ matches: false }));
     initBackToTop();
