@@ -1,6 +1,7 @@
 name: Security Audit
 
 on:
+  workflow_call:
   push:
     branches: [main]
   pull_request:
@@ -13,12 +14,19 @@ permissions:
   contents: read
 
 concurrency:
-  group: security-${{ github.ref }}
+  group: security-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   audit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [., tanvora-app]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
 
     steps:
       - name: Checkout
@@ -28,13 +36,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '24'
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Audit dependencies
-        run: npm audit --audit-level=moderate
-
-      - name: Run ESLint
-        run: npm run lint
+      - name: Audit locked dependencies (including development dependencies)
+        run: npm audit --include=dev --audit-level=moderate

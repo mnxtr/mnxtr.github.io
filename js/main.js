@@ -47,7 +47,11 @@ const commandItems = [
     url: '#articles-heading',
   },
   { title: 'Projects', description: 'Browse the full project archive', url: 'project.html' },
-  { title: 'Security Radar', description: 'Track vulnerability advisories and exploited CVEs', url: '/security/' },
+  {
+    title: 'Security Radar',
+    description: 'Track vulnerability advisories and exploited CVEs',
+    url: '/security/',
+  },
   { title: 'Resume', description: 'View experience, skills, and credentials', url: 'resume.html' },
   {
     title: 'Resume PDF',
@@ -95,13 +99,17 @@ function initCommandPalette() {
     status.dataset.commandStatus = '';
     const shortcuts = document.createElement('span');
     shortcuts.className = 'command-shortcuts';
-    [['Ctrl+K / ⌘K', 'Open'], ['↑↓', 'Navigate'], ['Enter', 'Select'], ['Esc', 'Close']]
-      .forEach(([label, description]) => {
-        const key = document.createElement('kbd');
-        key.textContent = label;
-        key.title = description;
-        shortcuts.appendChild(key);
-      });
+    [
+      ['Ctrl+K / ⌘K', 'Open'],
+      ['↑↓', 'Navigate'],
+      ['Enter', 'Select'],
+      ['Esc', 'Close'],
+    ].forEach(([label, description]) => {
+      const key = document.createElement('kbd');
+      key.textContent = label;
+      key.title = description;
+      shortcuts.appendChild(key);
+    });
     hint.replaceChildren(status, shortcuts);
   }
 
@@ -194,7 +202,9 @@ function initCommandPalette() {
     if (!currentQuery) {
       filteredItems = [
         ...readRecentSearches().map((query) => ({
-          title: query, description: 'Recent search · Search again', kind: 'recent',
+          title: query,
+          description: 'Recent search · Search again',
+          kind: 'recent',
         })),
         ...commandItems.map((item) => ({ ...item, kind: 'navigation' })),
       ];
@@ -207,13 +217,13 @@ function initCommandPalette() {
       .filter((item) => `${item.title} ${item.description}`.toLowerCase().includes(normalizedQuery))
       .map((item) => ({ ...item, kind: 'navigation' }));
 
-    const knowledgeResults =
-      portfolioRetriever.status === 'ready'
-        ? portfolioRetriever.search(currentQuery).map((item) => ({
-          ...item,
-          kind: 'knowledge',
-        }))
-        : [];
+    let knowledgeResults = [];
+    if (portfolioRetriever.status === 'ready') {
+      knowledgeResults = portfolioRetriever.search(currentQuery).map((item) => ({
+        ...item,
+        kind: 'knowledge',
+      }));
+    }
 
     const knowledgeUrls = new Set(knowledgeResults.map((item) => item.url));
     filteredItems = [
@@ -323,7 +333,10 @@ function initPortfolio() {
 
     // Initialize command palette and portfolio retrieval
     initCommandPalette();
-    if (/\/project\.html$/.test(window.location.pathname) || document.querySelector('[data-project-filters]')) {
+    if (
+      /\/project\.html$/.test(window.location.pathname) ||
+      document.querySelector('[data-project-filters]')
+    ) {
       initProjectFilters();
     }
     initBackToTop();

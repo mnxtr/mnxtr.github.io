@@ -7,15 +7,25 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  quality:
+    uses: ./.github/workflows/ci.yml
+
+  security:
+    uses: ./.github/workflows/security.yml
+
   build:
+    # Manual runs from other refs must never deploy production.
+    if: github.ref == 'refs/heads/main'
+    needs: [quality, security]
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +42,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tanvora-app/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -45,6 +58,9 @@ jobs:
 
       - name: Verify production SEO
         run: npm run seo:check
+
+      - name: Verify deployed search index
+        run: npm run search:check
 
       - name: Build Tanvora preview
         working-directory: tanvora-app
@@ -61,6 +77,9 @@ jobs:
           path: ./dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

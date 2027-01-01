@@ -64,9 +64,16 @@ See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) for deployment secrets and security
 
 ```bash
 npm run lint
-npm run test:coverage
+npm run test:coverage -- --runInBand
 npm run build
+npm run seo:check
+npm run search:check
+npm audit --include=dev --audit-level=moderate
 ```
+
+The search check verifies that `public/data/portfolio-index.json` is included in `dist/` and that its results point to built pages. The separate `tanvora-app/` package also requires its own `npm ci`, `npm audit --include=dev --audit-level=moderate`, and `VITE_BASE_PATH=/tanvora/ npm run build`.
+
+The root `package.json` contains temporary security overrides for the build/test-only `glob`, `minimatch`, and `parse5` dependencies. Remove them only when compatible upstream dependency ranges resolve to patched versions and the full audit/test/build suite passes.
 
 Preview the production build at `http://localhost:4173`:
 
@@ -78,10 +85,10 @@ npm run preview
 
 A push to `main` triggers `.github/workflows/deploy.yml`:
 
-1. Install locked dependencies with Node.js 24.
-2. Build the multi-page Vite site into `dist/`.
+1. Require the reusable CI and Security Audit workflows to pass for the same commit. Security Audit checks both lockfiles, including development dependencies.
+2. Build the multi-page Vite site into `dist/`, verify SEO and the search asset, and build the Tanvora preview.
 3. Upload the Pages artifact.
-4. Deploy through GitHub Pages.
+4. Deploy through GitHub Pages (only from `main`).
 
 Add the Supabase URL and publishable key as GitHub Actions secrets before
 deploying the newsletter. Vercel is also supported for previews and custom

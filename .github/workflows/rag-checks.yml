@@ -3,10 +3,11 @@ name: RAG checks
 on:
   pull_request:
     paths:
-      - 'data/portfolio-index.json'
+      - 'public/data/portfolio-index.json'
       - 'js/main.js'
       - 'js/rag-search.js'
       - 'js/rag-search.test.js'
+      - 'scripts/verify-portfolio-index.mjs'
       - 'babel.config.cjs'
       - 'package.json'
       - 'package-lock.json'
@@ -15,10 +16,11 @@ on:
     branches:
       - feature/rag-semantic-search
     paths:
-      - 'data/portfolio-index.json'
+      - 'public/data/portfolio-index.json'
       - 'js/main.js'
       - 'js/rag-search.js'
       - 'js/rag-search.test.js'
+      - 'scripts/verify-portfolio-index.mjs'
       - 'babel.config.cjs'
       - 'package.json'
       - 'package-lock.json'
@@ -37,9 +39,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: '24'
           cache: npm
 
       - name: Install dependencies
@@ -50,3 +52,6 @@ jobs:
 
       - name: Build production site
         run: npm run build
+
+      - name: Verify deployed search index
+        run: npm run search:check
